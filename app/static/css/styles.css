@@ -1,0 +1,4 @@
+body { scroll-behavior: smooth; }
+.card { border-radius: 1rem; }
+.btn { border-radius: 0.75rem; }
+.table thead th { white-space: nowrap; }

@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3>Take Attendance</h3>
+<form method="GET" class="row g-2 mb-3">
+  <div class="col-md-4">
+    <label class="form-label">Course</label>
+    <select class="form-select" name="course_id" onchange="this.form.submit()">
+      <option value="">-- Select --</option>
+      {% for c in courses %}
+      <option value="{{ c.id }}" {% if selected_course_id==c.id %}selected{% endif %}>{{ c.name }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="col-md-3">
+    <label class="form-label">Semester</label>
+    <select class="form-select" name="semester" onchange="this.form.submit()">
+      <option value="First" {% if semester=='First' %}selected{% endif %}>First</option>
+      <option value="Second" {% if semester=='Second' %}selected{% endif %}>Second</option>
+    </select>
+  </div>
+</form>
+
+{% if students %}
+<form method="POST" class="card shadow-sm rounded-4">
+  <div class="card-body">
+    {{ csrf_token() }}
+    <input type="hidden" name="course_id" value="{{ selected_course_id }}"/>
+    <input type="hidden" name="semester" value="{{ semester }}"/>
+    <div class="table-responsive">
+      <table class="table table-hover align-middle">
+        <thead class="table-light">
+          <tr><th>#</th><th>Name</th><th>Class</th><th>Status</th></tr>
+        </thead>
+        <tbody>
+          {% for s in students %}
+          <tr>
+            <td>{{ loop.index }}</td>
+            <td>{{ s.name }}</td>
+            <td>{{ s.class_name }}</td>
+            <td>
+              <div class="btn-group" role="group">
+                <input type="radio" class="btn-check" name="status_{{ s.id }}" id="p{{ s.id }}" value="Present" checked>
+                <label class="btn btn-outline-success" for="p{{ s.id }}">Present</label>
+                <input type="radio" class="btn-check" name="status_{{ s.id }}" id="a{{ s.id }}" value="Absent">
+                <label class="btn btn-outline-danger" for="a{{ s.id }}">Absent</label>
+              </div>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    <button class="btn btn-primary">Save Attendance</button>
+  </div>
+</form>
+{% elif selected_course_id %}
+<div class="alert alert-info">No students enrolled in this course yet.</div>
+{% endif %}
+{% endblock %}

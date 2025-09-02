@@ -1,0 +1,85 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3>Assignments & Enrollments</h3>
+<div class="row g-3">
+  <div class="col-md-6">
+    <div class="card shadow-sm rounded-4">
+      <div class="card-body">
+        <h5>Assign Teacher to Course</h5>
+        <form method="POST">
+          {{ csrf_token() }}
+          <input type="hidden" name="action" value="assign_teacher_course"/>
+          <div class="mb-2">
+            <label class="form-label">Teacher</label>
+            <select class="form-select" name="teacher_id">
+              {% for t in teachers %}<option value="{{ t.id }}">{{ t.name }} ({{ t.email }})</option>{% endfor %}
+            </select>
+          </div>
+          <div class="mb-2">
+            <label class="form-label">Course</label>
+            <select class="form-select" name="course_id">
+              {% for c in courses %}<option value="{{ c.id }}">{{ c.name }}</option>{% endfor %}
+            </select>
+          </div>
+          <button class="btn btn-primary">Assign</button>
+        </form>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-6">
+    <div class="card shadow-sm rounded-4">
+      <div class="card-body">
+        <h5>Enroll Student in Course</h5>
+        <form method="POST">
+          {{ csrf_token() }}
+          <input type="hidden" name="action" value="enroll_student_course"/>
+          <div class="mb-2">
+            <label class="form-label">Student</label>
+            <select class="form-select" name="student_id">
+              {% for s in students %}<option value="{{ s.id }}">{{ s.name }} ({{ s.class_name }})</option>{% endfor %}
+            </select>
+          </div>
+          <div class="mb-2">
+            <label class="form-label">Course</label>
+            <select class="form-select" name="course_id">
+              {% for c in courses %}<option value="{{ c.id }}">{{ c.name }}</option>{% endfor %}
+            </select>
+          </div>
+          <button class="btn btn-primary">Enroll</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="row g-3 mt-2">
+  <div class="col-md-6">
+    <div class="card shadow-sm rounded-4">
+      <div class="card-body">
+        <h6>Current Teacher ↔ Course</h6>
+        <ul class="list-group">
+          {% for m, t, c in mappings %}
+            <li class="list-group-item">{{ t.name }} → {{ c.name }}</li>
+          {% else %}
+            <li class="list-group-item text-muted">No assignments yet.</li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-6">
+    <div class="card shadow-sm rounded-4">
+      <div class="card-body">
+        <h6>Current Enrollments</h6>
+        <ul class="list-group">
+          {% for e, s, c in enrollments %}
+            <li class="list-group-item">{{ s.name }} ({{ s.class_name }}) → {{ c.name }}</li>
+          {% else %}
+            <li class="list-group-item text-muted">No enrollments yet.</li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

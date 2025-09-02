@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3>Your Courses</h3>
+<div class="row g-3">
+  {% for c in courses %}
+  <div class="col-md-4">
+    <div class="card shadow-sm rounded-4 h-100">
+      <div class="card-body d-flex flex-column">
+        <h5 class="card-title">{{ c.name }}</h5>
+        <div class="mt-auto">
+          <a class="btn btn-primary btn-sm" href="{{ url_for('teacher_take', course_id=c.id, semester='First') }}">Take (1st)</a>
+          <a class="btn btn-outline-primary btn-sm" href="{{ url_for('teacher_take', course_id=c.id, semester='Second') }}">Take (2nd)</a>
+          <a class="btn btn-success btn-sm" href="{{ url_for('teacher_view', course_id=c.id, semester='First') }}">View</a>
+          <a class="btn btn-outline-success btn-sm" href="{{ url_for('teacher_export', course_id=c.id) }}">Export</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  {% else %}
+  <p class="text-muted">No courses assigned yet.</p>
+  {% endfor %}
+</div>
+{% endblock %}
